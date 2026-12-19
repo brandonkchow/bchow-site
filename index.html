@@ -165,9 +165,9 @@
     }
 
     @keyframes channelSnap {
-      0% { opacity: 0.9; transform: translateX(-3px); }
-      50% { opacity: 0.6; transform: translateX(3px) skewX(-2deg); }
-      100% { opacity: 0; transform: translateX(0); }
+      0% { opacity: 0.28; }
+      50% { opacity: 0.12; }
+      100% { opacity: 0; }
     }
 
     /* Micro-glitch animation (never clears base glow) */
@@ -295,6 +295,7 @@
       text-transform: lowercase;
       cursor: pointer;
       text-align: left;
+      text-decoration: none;
       transition: color 0.12s ease, transform 0.12s ease;
     }
 
@@ -366,7 +367,7 @@
     .bust-img {
       width: 100%;
       height: auto;
-      max-height: 68svh;
+      max-height: 60svh;
       object-fit: contain;
       display: block;
       user-select: none;
@@ -667,15 +668,13 @@
     }
 
     @keyframes menuShellGlitch {
-      0% { transform: translate(0, 0) skewX(0deg); }
-      20% { transform: translate(-3px, 0) skewX(-2deg); }
-      45% { transform: translate(3px, 1px) skewX(1.5deg); }
-      70% { transform: translate(-2px, 0) skewX(-0.8deg); }
-      100% { transform: translate(0, 0) skewX(0deg); }
+      0% { opacity: 1; }
+      45% { opacity: 0.92; }
+      100% { opacity: 1; }
     }
 
     .shell.menu-glitching {
-      animation: menuShellGlitch 0.26s steps(4, end);
+      animation: menuShellGlitch 160ms ease-out;
     }
 
     /* Design A: Full-screen CRT Stack Carousel + Non-CRT Details Below */
@@ -685,12 +684,12 @@
 
     .stack-hero {
       position: relative;
-      min-height: calc(100svh - 86px);
+      min-height: calc(100svh - 180px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0 18px;
+      padding: 4px 0 8px;
       overflow: hidden;
     }
 
@@ -700,13 +699,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 0;
+      padding: 4px 0;
     }
 
     .stack-hero-img {
       width: 100%;
       max-width: 440px;
-      max-height: 58svh;
+      max-height: 44svh;
       object-fit: contain;
       display: block;
       background: #000000;
@@ -721,7 +720,7 @@
 
     .stack-hero-img.toy-square {
       max-width: 396px;
-      max-height: 62svh;
+      max-height: 44svh;
     }
 
     .stack-nav-bar {
@@ -1454,8 +1453,8 @@
     }
 
     .stack-hero {
-      padding-top: 4px;
-      gap: 12px;
+      padding-top: 2px;
+      gap: 6px;
     }
 
     .stack-pills {
@@ -1767,7 +1766,7 @@
   
     /* ── Home Hero Philosophical Line + About Lead (v59) ── */
     .hero-motto {
-      margin: 10px 0 0 0;
+      margin: 8px 0 0 0;
       padding: 0 24px;
       font-family: var(--serif);
       font-style: italic;
@@ -1802,42 +1801,6 @@
       font-size: 0.78rem;
       letter-spacing: 0.1em;
       color: #9a9a9a;
-    }
-
-    .hero-jump-row {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .hero-jump-btn {
-      appearance: none;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 8px 13px;
-      min-height: 36px;
-      cursor: pointer;
-      color: #a9b4c4;
-      font-family: var(--y2k);
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      transition: color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .hero-jump-btn:hover,
-    .hero-jump-btn:focus-visible {
-      color: var(--cyan);
-      border-color: rgba(0, 229, 255, 0.5);
-    }
-
-    .hero-jump-sep {
-      color: #8a8a8a;
-      font-family: var(--y2k);
-      font-size: 0.74rem;
     }
 
     .about-lead {
@@ -2083,16 +2046,266 @@
       text-align: center !important;
     }
 
+    /* ── Minimalist Topbar Menu Trigger (logo left, 2-bar icon right) ── */
+    .menu-trigger {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .menu-bars {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .menu-bars span {
+      display: block;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 1px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease, width 0.2s ease;
+    }
+
+    .menu-bars span:first-child {
+      width: 20px;
+    }
+
+    .menu-bars span:last-child {
+      width: 14px;
+    }
+
+    .menu-trigger:hover .menu-bars span,
+    .menu-trigger:focus-visible .menu-bars span {
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.65);
+    }
+
+    .menu-trigger:hover .menu-bars span:last-child {
+      width: 20px;
+    }
+
+    .menu-trigger[aria-expanded="true"] .menu-bars span {
+      width: 20px;
+      background: var(--magenta);
+      box-shadow: 0 0 10px rgba(255, 46, 151, 0.85);
+    }
+
+    .menu-trigger[aria-expanded="true"] .menu-bars span:first-child {
+      transform: translateY(3.75px) rotate(45deg);
+    }
+
+    .menu-trigger[aria-expanded="true"] .menu-bars span:last-child {
+      transform: translateY(-3.75px) rotate(-45deg);
+    }
+
+    /* ── Calm Minimalist Home Hero & Quiet Footer ── */
+    .hero-stage {
+      padding: 0 0 6px;
+    }
+
+    .bust-img {
+      max-height: 58svh;
+    }
+
+    .hero-identity {
+      margin: 4px 0 10px;
+    }
+
+    .hero-name {
+      font-size: clamp(1.45rem, 5vw, 1.75rem);
+      letter-spacing: 0.015em;
+    }
+
+    .hero-title {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: #7c828d;
+    }
+
+    .hero-motto {
+      margin-top: 10px;
+      font-size: clamp(0.96rem, 3.6vw, 1.12rem);
+      color: #8e96a3;
+      opacity: 0.85;
+    }
+
+    .site-footer {
+      padding: 2px 22px 14px;
+      text-align: center;
+      font-family: var(--y2k);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .site-footer-link {
+      color: #4f545c;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .site-footer-link:hover,
+    .site-footer-link:focus-visible {
+      color: #a8b0bc;
+    }
+
+    /* ── Zero-Clipping Carousel Nav Bar & Titles ── */
     .stack-nav-bar {
-      padding-bottom: 6px !important;
-      height: 98px !important;
-      min-height: 98px !important;
+      align-items: center !important;
+      height: auto !important;
+      min-height: 68px !important;
+      padding-top: 2px !important;
+      padding-bottom: 4px !important;
+    }
+
+    .stack-arrow {
+      margin-top: 0 !important;
     }
 
     .stack-title-wrap {
-      height: 92px !important;
-      min-height: 92px !important;
-      max-height: 92px !important;
+      height: auto !important;
+      min-height: 64px !important;
+      max-height: none !important;
+      overflow: visible !important;
+      justify-content: center !important;
+      gap: 4px !important;
+    }
+
+    .stack-slide-title {
+      font-size: 1.4rem !important;
+      line-height: 1.15 !important;
+      min-height: 1.7rem !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    .stack-slide-sub {
+      line-height: 1.3 !important;
+      min-height: 1.3em !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    /* ── Minimalist Down-Chevron Scroll Cue & Mobile Stage Balance ── */
+    .stack-hero-img,
+    .stack-hero-img.toy-square,
+    #view-about #aboutCanvas.stack-hero-img {
+      max-height: 39svh;
+    }
+
+    @media (min-width: 900px) {
+      .stack-hero-img,
+      .stack-hero-img.toy-square,
+      #view-about #aboutCanvas.stack-hero-img {
+        max-height: 52svh;
+      }
+    }
+
+    .stack-scroll-cue {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 28px;
+      min-height: 28px !important;
+      padding: 0 !important;
+      margin-top: 2px !important;
+      color: rgba(169, 180, 196, 0.62) !important;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.18s ease, transform 0.18s ease, filter 0.18s ease;
+      animation: scrollCueFloat 2.8s ease-in-out infinite;
+    }
+
+    .stack-scroll-cue:hover,
+    .stack-scroll-cue:focus-visible {
+      color: var(--cyan) !important;
+      filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.65));
+      outline: none;
+    }
+
+    .stack-scroll-cue:active {
+      transform: translateY(2px);
+      color: var(--cyan) !important;
+    }
+
+    @keyframes scrollCueFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.58; }
+      50% { transform: translateY(3px); opacity: 0.92; }
+    }
+
+    #view-about .stack-hero {
+      min-height: calc(100svh - 154px);
+    }
+
+    @media (min-width: 900px) {
+      #view-about .stack-hero {
+        min-height: 0;
+      }
+    }
+
+    html.reduced-motion .stack-scroll-cue {
+      animation: none !important;
+      opacity: 0.72;
+    }
+
+    /* ── Unified Single-Line Menu Utility Pills ── */
+    .nav-social-row {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      gap: 8px !important;
+      margin-top: 14px !important;
+      padding: 14px 2px 4px 2px !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+      width: 100%;
+    }
+
+    .nav-social-row .social-link,
+    .nav-social-row .nav-motion-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      font-family: var(--y2k) !important;
+      font-size: 0.72rem !important;
+      letter-spacing: 0.08em !important;
+      line-height: 1 !important;
+      padding: 8px 11px !important;
+      color: #a9b4c4 !important;
+      background: transparent !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border-radius: 2px !important;
+      text-decoration: none !important;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+    }
+
+    .nav-social-row .nav-motion-btn {
+      margin-left: auto !important;
+    }
+
+    .nav-social-row .social-link:hover,
+    .nav-social-row .social-link:focus-visible,
+    .nav-social-row .nav-motion-btn:hover,
+    .nav-social-row .nav-motion-btn:focus-visible {
+      color: var(--cyan) !important;
+      border-color: var(--cyan) !important;
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.25) !important;
+      outline: none;
+    }
+
+    .nav-social-row .nav-motion-btn[aria-pressed="true"] {
+      color: var(--magenta) !important;
+      border-color: rgba(255, 46, 151, 0.55) !important;
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ctext x='30' y='44' font-family='monospace' font-size='40' font-weight='700' text-anchor='middle' fill='%23ff2e97'%3E%2B%3C/text%3E%3Ctext x='34' y='44' font-family='monospace' font-size='40' font-weight='700' text-anchor='middle' fill='%2300e5ff' opacity='0.85'%3E%2B%3C/text%3E%3C/svg%3E" />
@@ -2109,42 +2322,43 @@
         type="button"
         aria-expanded="false"
         aria-controls="navDropdown"
+        aria-label="open navigation menu"
       >
-        <span class="plus-glyph" aria-hidden="true">+</span>
         <span id="menuName" data-label="bchow">bchow</span>
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
     </header>
 
     <nav id="navDropdown" class="dropdown" aria-label="site navigation">
       <div class="scanlines" aria-hidden="true"></div>
       <div class="nav-stack">
-        <button class="nav-item active" type="button" data-view="home" data-label="index">
+        <a class="nav-item active" href="#home" data-view="home" data-label="index">
           <span class="nav-text">index</span>
-        </button>
+        </a>
 
-        <button class="nav-item" type="button" data-view="about" data-label="about me">
+        <a class="nav-item" href="#about" data-view="about" data-label="about me">
           <span class="nav-text">about me</span>
-        </button>
+        </a>
 
-        <button class="nav-item" type="button" data-view="stack" data-label="my stack">
+        <a class="nav-item" href="#stack" data-view="stack" data-label="my stack">
           <span class="nav-text">my stack</span>
-        </button>
+        </a>
 
-        <button class="nav-item" type="button" data-view="philosophy" data-label="philosophy">
+        <a class="nav-item" href="#philosophy" data-view="philosophy" data-label="philosophy">
           <span class="nav-text">philosophy</span>
-        </button>
+        </a>
 
-        <button class="nav-item" type="button" data-view="commandments" data-label="commandments">
+        <a class="nav-item" href="#commandments" data-view="commandments" data-label="commandments">
           <span class="nav-text">commandments</span>
-        </button>
+        </a>
 
-        <button class="nav-item" type="button" data-view="resume" data-label="resume">
+        <a class="nav-item" href="#resume" data-view="resume" data-label="resume">
           <span class="nav-text">resume</span>
-        </button>
+        </a>
 
-        <button class="nav-item" type="button" data-view="portfolio" data-label="portfolio">
+        <a class="nav-item" href="#portfolio" data-view="portfolio" data-label="portfolio">
           <span class="nav-text">portfolio</span>
-        </button>
+        </a>
       </div>
             <div class="nav-social-row">
           <a class="social-link" href="https://github.com/brandonkchow" target="_blank" rel="noopener noreferrer">github ↗</a>
@@ -2168,21 +2382,12 @@
               aria-label="ascii art antinous-dionysus bust wearing silver wrap-around sunglasses"
             ></canvas>
           </div>
-          <p class="hero-motto">fluent in many. caged by none.</p>
         </div>
 
         <div class="hero-identity">
           <h1 class="hero-name">brandon chow</h1>
           <p class="hero-title">data + ai engineer · edmonton</p>
-          <nav class="hero-jump-row" aria-label="jump to section">
-            <button class="hero-jump-btn" type="button" data-view="about">about</button>
-            <span class="hero-jump-sep" aria-hidden="true">·</span>
-            <button class="hero-jump-btn" type="button" data-view="portfolio">portfolio</button>
-            <span class="hero-jump-sep" aria-hidden="true">·</span>
-            <button class="hero-jump-btn" type="button" data-view="resume">resume</button>
-            <span class="hero-jump-sep" aria-hidden="true">·</span>
-            <button class="hero-jump-btn" type="button" data-view="stack">stack</button>
-          </nav>
+          <p class="hero-motto">fluent in many. caged by none.</p>
         </div>
 
       </section>
@@ -2195,10 +2400,6 @@
         </div>
         <div class="simple-only-header">
           <h1 class="page-title">about me</h1>
-        </div>
-        <div class="about-lead">
-          <p class="about-lead-tag">fluent in many. caged by none.</p>
-          <p class="about-lead-bio">i'm brandon, a data and ai engineer in edmonton with a mechanical engineering background. i like picking up hard skills, figuring out how they actually work, and sticking with them until i'm genuinely good before moving on to the next thing.</p>
         </div>
         <div class="stack-hero">
           <div class="scanlines" aria-hidden="true"></div>
@@ -2230,11 +2431,15 @@
               <button id="aboutNext" class="stack-arrow" type="button" aria-label="next about item">&gt;</button>
             </div>
 
-            <button id="aboutScrollBtn" class="stack-scroll-cue" type="button">↓ bio</button>
+            <button id="aboutScrollBtn" class="stack-scroll-cue" type="button" aria-label="scroll to bio"><svg class="scroll-chevron" viewBox="0 0 24 12" width="22" height="11" fill="none" aria-hidden="true"><path d="M2 2.25L12 9.75L22 2.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
 
         <div id="aboutDetails" style="padding-top: 18px;">
+          <div class="about-lead" style="margin: 0 auto 18px auto;">
+            <p class="about-lead-tag">fluent in many. caged by none.</p>
+            <p class="about-lead-bio">i'm brandon, a data and ai engineer in edmonton with a mechanical engineering background. i like picking up hard skills and figuring out how they actually work, trade-offs and all, then sticking with them until i'm genuinely good before moving on to the next thing.</p>
+          </div>
           <div class="path-label">things i do</div>
           <div class="hobby-grid">
             <button type="button" class="hobby hobby-jump" data-about-idx="0" title="view running visual">running →</button>
@@ -2262,7 +2467,6 @@
           <div class="social-row">
             <a class="social-link" href="https://github.com/brandonkchow" target="_blank" rel="noopener noreferrer">github ↗</a>
             <a class="social-link" href="https://www.linkedin.com/in/chowbrandon" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
-            <a class="social-link" href="https://github.com/brandonkchow/bchow-site" target="_blank" rel="noopener noreferrer">site source ↗</a>
           </div>
         </div>
 
@@ -2310,7 +2514,7 @@
               <button id="stackNext" class="stack-arrow" type="button" aria-label="next stack item">&gt;</button>
             </div>
 
-            <button id="stackScrollBtn" class="stack-scroll-cue" type="button">↓ specs</button>
+            <button id="stackScrollBtn" class="stack-scroll-cue" type="button" aria-label="scroll to specs"><svg class="scroll-chevron" viewBox="0 0 24 12" width="22" height="11" fill="none" aria-hidden="true"><path d="M2 2.25L12 9.75L22 2.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
 
@@ -2360,7 +2564,7 @@
               <button id="philNext" class="stack-arrow" type="button" aria-label="next philosophy">&gt;</button>
             </div>
 
-            <button id="philScrollBtn" class="stack-scroll-cue" type="button">↓ local sovereignty</button>
+            <button id="philScrollBtn" class="stack-scroll-cue" type="button" aria-label="scroll to local sovereignty"><svg class="scroll-chevron" viewBox="0 0 24 12" width="22" height="11" fill="none" aria-hidden="true"><path d="M2 2.25L12 9.75L22 2.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
 
@@ -2483,7 +2687,7 @@
               <button id="resumeNext" class="stack-arrow" type="button" aria-label="next role">&gt;</button>
             </div>
 
-            <button id="resumeScrollBtn" class="stack-scroll-cue" type="button">↓ full cv</button>
+            <button id="resumeScrollBtn" class="stack-scroll-cue" type="button" aria-label="scroll to full cv"><svg class="scroll-chevron" viewBox="0 0 24 12" width="22" height="11" fill="none" aria-hidden="true"><path d="M2 2.25L12 9.75L22 2.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
 
@@ -2509,8 +2713,8 @@
               <span class="resume-date">jan 2022 — mar 2024</span>
             </div>
             <div class="resume-org">jana corporation · aurora, on</div>
+            <ul class="scannable-list"><li>implementation lead (jan–sep 2022) · business analyst i (sep 2022–apr 2023) · integrity analyst i (apr 2023–mar 2024)</li></ul>
             <ul class="scannable-list">
-              <li>implementation lead (jan — sep 2022) · business analyst i (sep 2022 — apr 2023) · integrity analyst i (apr 2023 — mar 2024)</li>
               <li>automated python etl loading and profiling, saving 250+ hours across projects</li>
               <li>airflow + docker pipelines staging gas pipeline gis and csv data into sql</li>
               <li>modular data vault 2.0 pipelines on gcp</li>
@@ -2521,14 +2725,14 @@
           <div class="resume-row">
             <div class="resume-top">
               <span class="resume-role">agentic systems · local ai</span>
-              <span class="resume-date">2026</span>
+              <span class="resume-date">2025 — present</span>
             </div>
             <div class="resume-org">hermes agent · llama.cpp · hermes-muse-code (public plugin)</div>
             <ul class="scannable-list">
               <li>two-host fleet: hyprland laptop + rtx 5080 workstation on one git-synced repo, 3 months</li>
               <li>hermes profiles wake on timers and dispatch headless coding workers</li>
               <li>fail-closed privilege hooks, 24-check pre-push gate, commit-blob secret scanner, root audit timers</li>
-              <li>~370 dated plain-text cortex memory records with local recall</li>
+              <li>537 dated plain-text cortex memory records with local recall</li>
               <li>self-hosted qwen4-35b-a3b (iq3_xxs, 128k context) via llama.cpp</li>
             </ul>
           </div>
@@ -2564,10 +2768,10 @@
               <span class="resume-role">engineering co-ops &amp; hardware</span>
               <span class="resume-date">2016 — 2021</span>
             </div>
-            <div class="resume-org">enbridge · modern niagara · fvb energy · best buy</div>
+            <div class="resume-org">enbridge pipelines · fvb energy · modern niagara · best buy</div>
             <ul class="scannable-list">
-              <li>energy systems feasibility studies and vba automation</li>
-              <li>enbridge (sep — dec 2016) · modern niagara (may — dec 2017) · fvb energy (may — aug 2018) · best buy sales advisor (from sep 2021)</li>
+              <li>enbridge (sep–dec 2016) · modern niagara (may–dec 2017) · fvb energy (may–aug 2018), feasibility studies and vba automation</li>
+              <li>best buy sales advisor (from sep 2021)</li>
             </ul>
           </div>
 
@@ -2579,6 +2783,7 @@
             <div class="resume-org">university of alberta · edmonton, ab</div>
             <ul class="scannable-list">
               <li>designed electric drive module for remote-controlled systems (mec e 260)</li>
+              
             </ul>
           </div>
         </div>
@@ -2627,7 +2832,7 @@
               <button id="portNext" class="stack-arrow" type="button" aria-label="next project">&gt;</button>
             </div>
 
-            <button id="portScrollBtn" class="stack-scroll-cue" type="button">↓ projects</button>
+            <button id="portScrollBtn" class="stack-scroll-cue" type="button" aria-label="scroll to projects"><svg class="scroll-chevron" viewBox="0 0 24 12" width="22" height="11" fill="none" aria-hidden="true"><path d="M2 2.25L12 9.75L22 2.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
 
@@ -2639,7 +2844,7 @@
                 <span>2024 — present</span>
               </div>
               <h2 class="card-title">enterprise dbt + snowflake migration</h2>
-              <p class="card-copy">part of a 3-person core team moving 4,000+ legacy wherescape red models to dbt fusion, snowflake, and aws mwaa in six months. wrote a python metadata translator to convert sql server definitions into dbt sql and yaml, saving 1,000+ hours, and built snowflake parity suites to verify 1:1 output.</p>
+              <p class="card-copy">part of a 3-person core team moving 4,000+ legacy wherescape red models to dbt fusion, snowflake, and aws mwaa in six months. i wrote a python metadata translator to convert sql server definitions into dbt sql and yaml, saving 1,000+ hours, and built snowflake parity suites so we could verify 1:1 output instead of eyeballing it.</p>
             </article>
 
             <article class="card">
@@ -2648,7 +2853,7 @@
                 <span>2026</span>
               </div>
               <h2 class="card-title">hermes / wuwei agent infrastructure</h2>
-              <p class="card-copy">two-host setup pairing an always-on arch/hyprland laptop with a wake-on-lan rtx 5080 workstation over an encrypted mesh tunnel. runs scheduled coding agents (gemini cli, opencode, claude) with second-model review, fail-closed root hooks, a 24-check pre-push gate, and local cortex memory. serves qwen4-35b-a3b locally via llama.cpp. includes <a class="social-link" href="https://github.com/TheStreamCode/hermes-muse-code" target="_blank" rel="noopener noreferrer">hermes-muse-code ↗</a> (public python plugin).</p>
+              <p class="card-copy">two-host setup pairing an always-on arch/hyprland laptop with a wake-on-lan rtx 5080 workstation over an encrypted mesh tunnel. we run scheduled coding agents (gemini cli, opencode, claude) with second-model review, fail-closed root hooks, a 24-check pre-push gate, and local cortex memory. qwen4-35b-a3b serves locally via llama.cpp. includes <a class="social-link" href="https://github.com/TheStreamCode/hermes-muse-code" target="_blank" rel="noopener noreferrer">hermes-muse-code ↗</a> (public python plugin).</p>
             </article>
 
             <article class="card">
@@ -2657,7 +2862,7 @@
                 <span>2026</span>
               </div>
               <h2 class="card-title">interactive japanese study engine</h2>
-              <p class="card-copy">custom study packages for genki and marugoto with verified audio drills, 600-card anki decks, and furigana sentence-review spaces built for my own daily practice.</p>
+              <p class="card-copy">study packages i built for my own daily practice: genki and marugoto material with verified audio drills, 600-card anki decks, and furigana sentence-review spaces.</p>
             </article>
 
             <article class="card">
@@ -2666,7 +2871,7 @@
                 <span>2026</span>
               </div>
               <h2 class="card-title">bchow personal website</h2>
-              <p class="card-copy">this site. one html file, no images on the page. every visual is a character grid drawn live on canvas: colliding logos, a fluid-mechanics gas pipe, meshed gears, a sharingan morph. crt scanlines on true black, hash-routed sections, synced carousel/simple views, open source. <a class="social-link" href="https://github.com/brandonkchow/bchow-site" target="_blank" rel="noopener noreferrer">view the code ↗</a></p>
+              <p class="card-copy">this site. one html file, no images on the page. every visual is a character grid drawn live on canvas: colliding logos, a fluid-mechanics gas pipe, meshed gears, a sharingan morph. crt scanlines on true black, hash-routed sections, synced carousel/simple views, open source. view the code <a class="social-link" href="https://github.com/brandonkchow/bchow-site" target="_blank" rel="noopener noreferrer">brandonkchow/bchow-site ↗</a>.</p>
             </article>
           </div>
         </div>
@@ -2674,6 +2879,9 @@
         <button class="back-link" type="button" data-view="home">← return to bust</button>
       </section>
     </main>
+    <footer class="site-footer">
+      <a class="site-footer-link" href="https://github.com/brandonkchow/bchow-site" target="_blank" rel="noopener noreferrer">mit · github ↗</a>
+    </footer>
   </div>
 
   <script>
@@ -2684,7 +2892,7 @@
     const navDropdown = document.getElementById('navDropdown');
     const navItems = document.querySelectorAll('.nav-item');
     const views = document.querySelectorAll('.view');
-    const backLinks = document.querySelectorAll('.back-link, .hero-jump-btn');
+    const backLinks = document.querySelectorAll('.back-link');
     const scanlines = document.getElementById('scanlines');
     const bustWrap = document.getElementById('bustWrap');
     const bustCanvas = document.getElementById('bustCanvas');
@@ -3028,15 +3236,8 @@
     const homeView = document.getElementById('view-home');
 
     function fireMenuGlitch() {
-      if (appShell) {
-        appShell.classList.remove('menu-glitching');
-        void appShell.offsetWidth;
-        appShell.classList.add('menu-glitching');
-      }
+      if (document.documentElement.classList.contains('reduced-motion')) return;
       fireCrtFlash();
-      if (homeView && homeView.classList.contains('active')) {
-        spawnRipple(300, 320);
-      }
     }
 
     function setMenuOpen(isOpen) {
@@ -3115,7 +3316,8 @@
         triggerGlitch(labelEl, finalLabel);
         playMatrixGlitch(0.5);
       });
-      item.addEventListener('click', () => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
         triggerGlitch(labelEl, finalLabel);
         setTimeout(() => switchView(item.dataset.view), 70);
       });
@@ -4970,7 +5172,7 @@
       {
         kicker: 'pillar 01 / 03 · winged victory of samothrace',
         title: 'local sovereignty',
-        body: 'own the tools you rely on. running models and memory on hardware i control keeps my setup fast, private, and independent of someone else\'s api.',
+        body: 'own the tools you rely on. we run models and memory on hardware i control, so the setup stays fast, private, and doesn\'t depend on someone else\'s api.',
         points: [
           'local llm serving on xuande (qwen4-35b-a3b at 127 tok/s), with cloud apis as a backup.',
           'root-owned secret vaults and blind credential injection so plaintext keys never touch a prompt.',
@@ -4980,7 +5182,7 @@
       {
         kicker: 'pillar 02 / 03 · hephaestus',
         title: "engineer's craftsmanship",
-        body: 'build data systems the way i was trained in mechanical engineering: measure before tuning, test parity automatically, and cut extra moving parts.',
+        body: 'build data systems the way i was trained in mechanical engineering. measure before we tune, test parity automatically, and cut the extra moving parts.',
         points: [
           'benchmark speed and quality before swapping models or configs.',
           'run repeatable validation suites instead of eyeballing outputs or trusting one-off scripts.',
@@ -4990,7 +5192,7 @@
       {
         kicker: 'pillar 03 / 03 · the thinker',
         title: 'first principles',
-        body: 'question the defaults before you optimize them. break a problem down to its actual hardware or human limits, then put your time where it matters.',
+        body: 'question the defaults before we optimize them. break the problem down to its actual hardware or human limits, then put the time where it matters.',
         points: [
           'cut unnecessary requirements before writing code to automate them.',
           'stacking solid skills across a few domains usually beats chasing narrow perfection in one.',
@@ -5017,7 +5219,7 @@
           '</div>';
       }
       if (philScrollEl) {
-        philScrollEl.textContent = '↓ ' + p.title;
+        philScrollEl.setAttribute('aria-label', 'scroll to ' + p.title);
       }
     }
 
