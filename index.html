@@ -3224,7 +3224,7 @@
                 <span>2026</span>
               </div>
               <h2 class="card-title">hermes / wuwei agent infrastructure</h2>
-              <p class="card-copy">two-host setup pairing an always-on arch/hyprland laptop with a wake-on-lan rtx 5080 workstation over an encrypted mesh tunnel. we run scheduled coding agents (gemini cli, opencode, claude) with second-model review, fail-closed root hooks, a 24-check pre-push gate, and local cortex memory. muse glimmer 1.5 passed my local trial on xuande (128k filled, 75+ tok/s at ~100k loaded, ifeval strict 90.8% vs 82.1% for the qwen4 setup it replaces).</p>
+              <p class="card-copy">two-host setup pairing an always-on arch/hyprland laptop with a wake-on-lan rtx 5080 workstation over an encrypted mesh tunnel. we run scheduled coding agents (gemini cli, opencode, claude) with second-model review, fail-closed root hooks, a 24-check pre-push gate, and local cortex memory. muse glimmer 1.5 is now the main local engine on xuande after passing my trial (128k filled, 75+ tok/s at ~100k loaded, ifeval strict 90.8% vs 82.1% for the qwen4 setup it replaced, kept as rollback).</p>
             </article>
 
             <article class="card">
@@ -3738,12 +3738,13 @@
           ['dflash-2 does the heavy lifting', 'meta drafter guesses a block of tokens ahead and glimmer verifies every one, so the output is still glimmer output, just faster. without it we measured 46 tok/s. with it, about 2.8x that. the catch is the drafter only pairs with the exact model and version it was trained for.'],
           ['champion config', 'q4_0 kv cache, ubatch 256, batch 2048, 8 threads, draft depth 15, draft ubatch 256, stock llama.cpp. q4_0 kv was the one lever that clearly won, prefill 1,625 to 1,982 tok/s and code 131 to 146, at some cost to japanese speed that stayed above my floor.'],
           ['levers that lost', 'draft depth 4 and 8 were slower. ubatch 512 errored, 1024 and draft ubatch 512 refused to load. batch 4096 cost 9%. 16 threads changed nothing. we measured the 5080 ceiling first (818 gb/s copy, 122 tflops fp16) so we would know when we were chasing noise.'],
+          ['the switch, dec 20, 2026', 'glimmer now serves as claudia\'s main engine under systemd, champion flags unchanged, 15,603 mib of vram after a 30-second health check. qwen4 is disabled, not deleted, so rollback is two commands and no weights move. old callers naming the qwen4 model id still get served by the loaded glimmer model.'],
           ['the honest caveats', 'bfcl is a tie until a bigger sample says otherwise. long agent runs are still unproven. glimmer is also weak on closed-book knowledge questions, which matters less in my setup because agents can search and read my notes instead of answering from memory. agentic benchmarks are the ones i weight now.']
         ],
         writeup: [
           'i did not want a leaderboard pick. i set three bars first: 128k context actually filled, 60+ tok/s with about 100k tokens already loaded, and 97% benchmark retention. then we tested glimmer against claudia, my qwen4-35b-a3b setup, on the same machine with the same settings. glimmer is a dense 30b model, so every parameter is active on every token. that usually means it either fits in the 16gb of vram on my rtx 5080 and runs fast, or it spills into system ram and falls off a cliff. the 12.4gb dmix quant plus the 1.9gb drafter fits, with room left for the kv cache.',
           'the part i care about is where it won. instruction following by a clear margin, japanese noticeably, tool calls basically tied, and speed at depth was not close. claudia is still the better closed-book knowledge model, and i am fine trading that away. my agents can search. what they cannot do is follow instructions they half understood, so that is the benchmark that earns its keep here.',
-          'for now claudia stays in place as the rollback while glimmer soaks. if it stays stable and fast with real work loaded, it takes over and claudia becomes the spare. prove it works, then switch.'
+          'so i switched it. glimmer is now claudia\'s main engine on xuande, same endpoint as before, and the qwen4 setup is disabled but kept with its weights as the rollback. the post-switch battery on the live unit found the needle exact at 126,632 and 129,500 tokens, decoding at 174.8 and 156.3 tok/s on those prompts, and a 40-item ifeval pilot came back 37/40 strict. prove it works, then switch. it worked.'
         ]
       },
       {
